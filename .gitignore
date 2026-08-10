@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+build-*/
+
+# Local data and state
+*.db
+*.db-wal
+*.db-shm
+logs/
+*.log
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+
+# Real (non-example) configs with secrets
+config.json
+config/*.json
+!config/config.example.json

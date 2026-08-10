@@ -1,0 +1,61 @@
+{
+  "timezone": "Asia/Shanghai",
+  "database_path": "/var/lib/xui-traffic-reporter/traffic.db",
+  "log_level": "info",
+  "telegram": {
+    "bot_token": "REPLACE_WITH_REAL_BOT_TOKEN",
+    "chat_id": "-100REPLACE_WITH_REAL_CHAT_ID",
+    "parse_mode": "HTML",
+    "message_max_chars": 3800,
+    "connect_timeout_seconds": 10,
+    "request_timeout_seconds": 30,
+    "retry_count": 3
+  },
+  "servers": [
+    {
+      "id": "vps-hk-01",
+      "name": "香港-01",
+      "base_url": "https://vps-hk-01.example.com/panel/",
+      "username": "xui-reporter",
+      "password": "REPLACE_WITH_REAL_PASSWORD",
+      "verify_tls": true,
+      "enabled": true,
+      "connect_timeout_seconds": 10,
+      "request_timeout_seconds": 30,
+      "api": {
+        "login_path": "login",
+        "inbounds_path": "panel/api/inbounds/list"
+      }
+    },
+    {
+      "id": "vps-us-02",
+      "name": "US-02",
+      "base_url": "https://vps-us-02.example.com/custom-path/",
+      "username": "xui-reporter",
+      "password": "REPLACE_WITH_REAL_PASSWORD",
+      "verify_tls": false,
+      "enabled": true,
+      "connect_timeout_seconds": 10,
+      "request_timeout_seconds": 30,
+      "api": {
+        "login_path": "login",
+        "inbounds_path": "panel/api/inbounds/list"
+      }
+    },
+    {
+      "id": "vps-eu-03",
+      "name": "EU-03",
+      "base_url": "https://vps-eu-03.example.com/",
+      "username": "xui-reporter",
+      "password": "REPLACE_WITH_REAL_PASSWORD",
+      "verify_tls": true,
+      "enabled": false,
+      "connect_timeout_seconds": 5,
+      "request_timeout_seconds": 15,
+      "api": {
+        "login_path": "login",
+        "inbounds_path": "panel/api/inbounds/list"
+      }
+    }
+  ]
+}

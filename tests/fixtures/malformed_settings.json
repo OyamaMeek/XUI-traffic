@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "msg": "",
+  "obj": [
+    {
+      "id": 3,
+      "up": 10,
+      "down": 20,
+      "remark": "BROKEN-SETTINGS",
+      "enable": true,
+      "settings": "{\"clients\":[{\"id\":\"00000000-0000-0000-0000-0000000000f1\",\"email\":\"fran@example\"}]} trailing-garbage",
+      "clientStats": [
+        { "id": "00000000-0000-0000-0000-0000000000f1", "email": "fran@example",
+          "up": 7, "down": 8, "total": 15 }
+      ]
+    },
+    {
+      "id": 4,
+      "up": 100,
+      "down": 200,
+      "remark": "OK-SETTINGS",
+      "enable": true,
+      "settings": "{\"clients\":[{\"id\":\"00000000-0000-0000-0000-0000000000f2\",\"email\":\"grace@example\",\"enable\":true}]}",
+      "clientStats": [
+        { "id": "00000000-0000-0000-0000-0000000000f2", "email": "grace@example",
+          "up": 9, "down": 10, "total": 19 }
+      ]
+    }
+  ]
+}
