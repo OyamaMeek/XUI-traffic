@@ -1,0 +1,43 @@
+# xui-traffic-reporter.service
+# Runs the daily 3X-UI traffic report once (Type=oneshot), triggered by
+# xui-traffic-reporter.timer. Logs go to stdout/stderr and are collected by
+# journald; the binary never writes its own log files (CLAUDE.md 6.1, 8).
+
+[Unit]
+Description=3X-UI Traffic Reporter (daily Telegram report)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=xui-reporter
+Group=xui-reporter
+ExecStart=/usr/local/bin/xui-traffic-reporter \
+  --config /etc/xui-traffic-reporter/config.json \
+  --run
+StandardOutput=journal
+StandardError=journal
+
+# Hardening (CLAUDE.md 6.1, 11). The process needs to be able to:
+#   - read /etc/xui-traffic-reporter/config.json          (read-only, fine)
+#   - read CA bundles / resolv.conf / nsswitch.conf       (read-only, fine)
+#   - write ONLY the SQLite database in ReadWritePaths
+#   - open outbound TCP for the 3X-UI panels and Telegram
+#   - log to journald via stdout/stderr
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/xui-traffic-reporter
+
+# No Restart= for a oneshot: a failed run is already idempotent in the
+# database (already-delivered parts are never re-sent), so an operator can
+# safely re-trigger with `systemctl start xui-traffic-reporter` and inspect
+# journald instead of relying on an automatic restart loop. The documented
+# exit codes (5 = delivered but some servers failed, 6 = delivery failed) are
+# left as real failure signals so `systemctl status` / monitoring reflects the
+# degraded run; the Persistent timer still triggers the next day regardless of
+# the service result.

@@ -1,0 +1,28 @@
+# xui-traffic-reporter.timer
+# Runs the daily report every day at 08:00 Asia/Shanghai (Beijing time).
+#
+# The timezone-qualified calendar specification requires systemd >= 240. Do not
+# assume a particular Debian version: verify on the target host with
+#   systemd --version
+#   systemd-analyze calendar '*-*-* 08:00:00 Asia/Shanghai'
+# If the calendar expression cannot be parsed the unit will fail to load; see
+# README section "systemd 时区问题" for the compatible fallback (set the
+# machine timezone to Asia/Shanghai explicitly with `timedatectl
+# set-timezone Asia/Shanghai`, keep the unqualified OnCalendar, and optionally
+# add Environment=TZ=Asia/Shanghai to the service). The fallback is explicit,
+# never a silent reliance on the host timezone.
+
+[Unit]
+Description=Run 3X-UI Traffic Reporter daily at 08:00 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 Asia/Shanghai
+# Missed runs (machine off / suspended at 08:00) fire immediately on next boot.
+Persistent=true
+# No randomized delay: the report is a fixed 08:00 snapshot, so a jittered
+# start would skew the exact snapshot time away from 08:00 (CLAUDE.md 2.3).
+RandomizedDelaySec=0
+Unit=xui-traffic-reporter.service
+
+[Install]
+WantedBy=timers.target

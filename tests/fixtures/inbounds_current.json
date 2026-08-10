@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "msg": "",
+  "obj": [
+    {
+      "id": 1,
+      "up": 107374182400,
+      "down": 322122547200,
+      "total": 429496729600,
+      "remark": "HK-VLESS",
+      "enable": true,
+      "expiryTime": 0,
+      "listen": "",
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          { "id": "00000000-0000-0000-0000-0000000000a1", "flow": "", "email": "alice@example",
+            "limitIp": 0, "totalGB": 0, "expiryTime": 0, "enable": true, "tgId": "", "subId": "sub-a" },
+          { "id": "00000000-0000-0000-0000-0000000000a2", "flow": "", "email": "bob@example",
+            "limitIp": 0, "totalGB": 0, "expiryTime": 0, "enable": false, "tgId": "", "subId": "sub-b" }
+        ]
+      },
+      "streamSettings": { "network": "ws", "security": "none" },
+      "clientStats": [
+        { "id": "00000000-0000-0000-0000-0000000000a1", "email": "alice@example",
+          "up": 6442450944, "down": 8589934592, "total": 15032385536, "expiryTime": 0 },
+        { "id": "00000000-0000-0000-0000-0000000000a2", "email": "bob@example",
+          "up": 1073741824, "down": 2147483648, "total": 3221225472, "expiryTime": 0 }
+      ]
+    }
+  ]
+}
